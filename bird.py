@@ -29,6 +29,7 @@ class Bird:
         # x가 왼쪽 넘어가면 방향전환
         elif self.x < 50:
             self.direction = 1
+
         # 프레임 업데이트
         self.frameX = (self.frameX + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time)
         if self.frameX >= 4 and self.frameY == 0:
