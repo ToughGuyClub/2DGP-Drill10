@@ -4,12 +4,14 @@ from boy import Boy
 from grass import Grass
 from bird import Bird
 import game_world
-
+import random
 import game_framework
 
 
 boy = None
 birds = []
+
+
 def handle_events():
     global running
 
@@ -34,8 +36,24 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
-    bird=Bird()
-    game_world.add_object(bird,1)
+    #x좌표 랜덤범위 100~1500
+    #y좌표 랜덤 범위 600~700
+    #방향 -1또는 1
+    #크기 1pixel=1.5cm으로 계산함
+    #비둘기의 속도는 약 90~120km/h 이므로 환산하면 250~330 pixel/s
+    #비둘기 평균 크기 30~35cm이므로 환산하면 20~24pixel
+    for i in range(10):
+        bx=random.randint(100,1500)
+        by=random.randint(400,550)
+        dir=random.choice([-1,1])
+        speed=random.randint(250,330)
+        sizeX=random.randint(20,24)
+        sizeY=random.randint(20,24)
+        #프레임 새마다 다르게 계산
+        frameX=random.randint(0,4)
+        frameY=random.randint(0,2)
+        bird=Bird(bx,by,dir,speed,sizeX,sizeY,frameX,frameY)
+        game_world.add_object(bird,1)
 
 def update():
     game_world.update()

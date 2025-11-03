@@ -71,9 +71,9 @@ class Idle:
 
     def draw(self):
         if self.boy.face_dir == 1: # right
-            self.boy.image.clip_draw(int(self.boy.frame)  * 100, 300, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(int(self.boy.frame)  * 100, 300, 100, 100, self.boy.x, self.boy.y,self.boy.sizeX,self.boy.sizeY)
         else: # face_dir == -1: # left
-            self.boy.image.clip_draw(int(self.boy.frame) * 100, 200, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(int(self.boy.frame) * 100, 200, 100, 100, self.boy.x, self.boy.y,self.boy.sizeX,self.boy.sizeY)
 
 
 class Sleep:
@@ -95,9 +95,9 @@ class Sleep:
 
     def draw(self):
         if self.boy.face_dir == 1:
-            self.boy.image.clip_composite_draw(int(self.boy.frame) * 100, 300, 100, 100, 3.141592/2, '', self.boy.x - 25, self.boy.y - 25, 100, 100)
+            self.boy.image.clip_composite_draw(int(self.boy.frame) * 100, 300, 100, 100, 3.141592/2, '', self.boy.x - 25, self.boy.y - 55,self.boy.sizeX,self.boy.sizeY)
         else:
-            self.boy.image.clip_composite_draw(int(self.boy.frame) * 100, 200, 100, 100, -3.141592/2, '', self.boy.x + 25, self.boy.y - 25, 100, 100)
+            self.boy.image.clip_composite_draw(int(self.boy.frame) * 100, 200, 100, 100, -3.141592/2, '', self.boy.x + 25, self.boy.y - 55, self.boy.sizeX,self.boy.sizeY)
 
 
 
@@ -121,9 +121,9 @@ class Run:
 
     def draw(self):
         if self.boy.face_dir == 1: # right
-            self.boy.image.clip_draw(int(self.boy.frame) * 100, 100, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(int(self.boy.frame) * 100, 100, 100, 100, self.boy.x, self.boy.y,self.boy.sizeX,self.boy.sizeY)
         else: # face_dir == -1: # left
-            self.boy.image.clip_draw(int(self.boy.frame) * 100, 0, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(int(self.boy.frame) * 100, 0, 100, 100, self.boy.x, self.boy.y,self.boy.sizeX,self.boy.sizeY)
 
 
 
@@ -136,12 +136,13 @@ class Boy:
         self.font = load_font('ENCR10B.TTF', 16)
         self.item = None
 
-        self.x, self.y = 400, 90
+        self.x, self.y = 400, 120
         self.frame = 0
         self.face_dir = 1
         self.dir = 0
         self.image = load_image('animation_sheet.png')
-
+        self.sizeX = 200
+        self.sizeY = 200
         self.IDLE = Idle(self)
         self.SLEEP = Sleep(self)
         self.RUN = Run(self)
