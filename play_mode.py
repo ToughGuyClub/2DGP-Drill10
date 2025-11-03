@@ -55,6 +55,7 @@ def init():
         bird=Bird(bx,by,dir,speed,sizeX,sizeY,frameX,frameY)
         game_world.add_object(bird,1)
 
+
 def update():
     game_world.update()
 
