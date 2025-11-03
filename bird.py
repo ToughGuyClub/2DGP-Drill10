@@ -3,7 +3,7 @@ import game_world
 import game_framework
 import random
 
-TIME_PER_ACTION = 0.5
+TIME_PER_ACTION = 0.02
 ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
 FRAMES_PER_ACTION = 5
 
